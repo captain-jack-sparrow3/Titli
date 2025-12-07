@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script type="text/javascript">
+   (function(){
+      emailjs.init("sFQPmFzr-AE_CJRSH"); 
+   })();
+</script>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="./Birthday.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="app-container">
+        
+        <section id="page-home" class="page active">
+            <div class="content">
+                <h1>It's That Day! 🎂</h1>
+                <p>Someone very special was born today...</p>
+                <button class="btn-primary" onclick="navigateTo('page-memories'); playMusic()">Enter the Party</button>
+            </div>
+        </section>
+
+        <section id="page-memories" class="page hidden">
+            <h2>Memory Lane 📸</h2>
+            <div class="gallery">
+                <div class="polaroid">
+                    <img src="./image1.jpg" alt="Memory 1">
+                    <h2>Calm Ocean Hush</h2>
+                </div>
+                <div class="polaroid">
+                    <img src="./image2.jpg" alt="Memory 2">
+                    <h2>Golden Hour Calm</h2>
+                </div>
+                <div class="polaroid">
+                    <img src="./image3.jpg" alt="Memory 3">
+                    <h2>Gentle Spark Vibe</h2>
+                </div>
+            </div>
+            <button class="btn-nav" onclick="navigateTo('page-quiz')">Next: The Quiz ➡</button>
+        </section>
+
+        <section id="page-quiz" class="page hidden">
+            <h2>Quick Quiz! 🤓</h2>
+            <p>What is my Name ? </p>
+            <div class="quiz-options">
+                <button class="btn-quiz" onclick="checkAnswer(false, this)">Satyam Tiwari </button>
+                <button class="btn-quiz" onclick="checkAnswer(false, this)">Naatak </button> <button class="btn-quiz" onclick="checkAnswer(true, this)">Theaterr </button>
+            </div>
+            <p>What do I call you </p>
+            <div class="quiz-options">
+                <button class="btn-quiz" onclick="checkAnswer(true, this)">Architecture 😃😃 </button>
+                <button class="btn-quiz" onclick="checkAnswer(true, this)">Titli 🦋</button> <button class="btn-quiz" onclick="checkAnswer(false, this)">Anusha 🫡</button>
+            </div>
+            <div id="quiz-feedback"></div>
+            <br>
+            <button class="btn-nav hidden" id="after-quiz-btn" onclick="navigateTo('page-letter')">Read My Letter ➡</button>
+        </section>
+
+        <section id="page-letter" class="page hidden">
+    <div class="letter-container">
+        <h2>My Dear Tiiittttliiiii ,</h2>
+        <p>
+            Happppppyyyyyy Birthdayyyyyyy to youuuu! 
+            <br><br>
+            Thank you for being the amazing person you are. Here is to another year of laughter, inside jokes, and adventures.
+            I’m so glad that you’re in the world. Your presence makes days lighter and moments happier. Thank you for being yourself and for letting me be part of your life. I hope your day is full of love, laughter, and the comfort you give others.
+
+        </p>
+        <p class="signature">- Your Theaterr</p>
+    </div>
+
+    <div class="wish-section">
+        <h3>Make a Wish! 🕯️</h3>
+        <textarea id="wish-input" placeholder="Type your birthday wish here..."></textarea>
+        <br>
+        <button class="btn-primary" onclick="sendWish()">Send Wish & Celebrate 🎉</button>
+    </div>
+    
+    <br><br>
+    <button class="btn-small" onclick="navigateTo('page-home')">Start Over</button>
+</section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

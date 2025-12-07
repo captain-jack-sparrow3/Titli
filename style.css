@@ -1,0 +1,192 @@
+:root {
+    --primary: #ff6b6b;
+    --secondary: #4ecdc4;
+    --dark: #2f3542;
+    --light: #f1f2f6;
+    --font-heading: 'Pacifico', cursive;
+    --font-body: 'Poppins', sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    /* The first part adds a dark tint so text is readable */
+    /* The second part loads your image */
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('./image7.png');
+    
+    /* This makes the image cover the whole screen and stay fixed */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    
+    color: var(--light);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    text-align: center;
+}
+
+.app-container {
+    max-width: 600px;
+    margin: 0 auto;
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Page Transitions */
+.page {
+    position: absolute;
+    width: 100%;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    visibility: hidden; /* Better than display:none for animations */
+    transition: opacity 0.6s ease;
+    z-index: 1;
+}
+
+.page.active {
+    opacity: 1;
+    visibility: visible;
+    position: relative; /* Brings it back into the layout flow */
+    z-index: 10;
+}
+
+.hidden {
+    display: none !important; /* Force hide */
+}
+
+/* Typography */
+h1, h2 {
+    font-family: var(--font-heading);
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+h1 { font-size: 3rem; }
+h2 { font-size: 2.5rem; }
+
+/* Buttons */
+button {
+    cursor: pointer;
+    font-family: var(--font-body);
+    border: none;
+    border-radius: 50px;
+    transition: transform 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.btn-primary {
+    padding: 15px 40px;
+    background: var(--primary);
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+}
+
+.btn-nav {
+    margin-top: 30px;
+    padding: 10px 20px;
+    background: transparent;
+    border: 2px solid var(--secondary);
+    color: var(--secondary);
+}
+
+/* Gallery (Polaroids) */
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.polaroid {
+    background: white;
+    color: black;
+    padding: 10px 10px 30px 10px;
+    width: 150px;
+    transform: rotate(-3deg);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    transition: transform 0.3s;
+}
+
+.polaroid:nth-child(even) {
+    transform: rotate(3deg);
+}
+
+.polaroid:hover {
+    transform: scale(1.1) rotate(0deg);
+    z-index: 10;
+}
+
+.polaroid img {
+    width: 100%;
+    height: auto;
+    border-bottom: 1px solid #eee;
+}
+
+/* Quiz Styles */
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.btn-quiz {
+    padding: 15px;
+    background: var(--light);
+    color: var(--dark);
+    font-weight: bold;
+}
+
+.correct { background: #2ecc71 !important; color: white; }
+.wrong { background: #e74c3c !important; color: white; }
+
+/* Letter */
+.letter-container {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 30px;
+    border-radius: 10px;
+    text-align: left;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.signature {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    text-align: right;
+    margin-top: 20px;
+}
+
+/* Wish Section Styles */
+.wish-section {
+    margin-top: 20px;
+}
+
+textarea {
+    width: 80%;
+    height: 80px;
+    padding: 10px;
+    border-radius: 10px;
+    border: 2px solid var(--secondary);
+    background: rgba(255, 255, 255, 0.9);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--dark);
+    margin-bottom: 15px;
+    resize: none; /* Stops them from stretching the box */
+}
+
+textarea:focus {
+    outline: none;
+    box-shadow: 0 0 10px var(--primary);
+}
